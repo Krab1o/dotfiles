@@ -47,6 +47,10 @@ hl.config({
 	animations = {
 		enabled = false,
 	},
+
+	render = {
+		cm_auto_hdr = 0,
+	},
 })
 
 -- Default animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/ for more

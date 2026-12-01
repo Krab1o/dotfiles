@@ -21,7 +21,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
 
     local client = vim.lsp.get_client_by_id(event.data.client_id)
 
-    -- ruff не умеет в hover — уступаем это pyright
+    -- Hover в Python отдаём Pyright.
     if client and client.name == 'ruff' then
       client.server_capabilities.hoverProvider = false
     end
@@ -105,15 +105,24 @@ local servers = {
   gitlab_ci_ls = {},
   gopls = {},
   html = {},
+  hyprls = {
+    cmd = { vim.fn.stdpath 'data' .. '/mason/bin/hyprls', '--stdio' },
+    root_markers = { 'hyprland.conf', '.git' },
+    settings = {
+      hyprls = {
+        preferIgnoreFile = false,
+        ignore = { 'hyprlock.conf', 'hypridle.conf' },
+      },
+    },
+  },
   -- java_language_server = {},
   jsonls = {},
   marksman = {},
   protols = {},
-  -- pyright: type checking + hover. Импорты и диагностику отдаём ruff.
+  -- Pyright проверяет типы и показывает hover. Импорты и линтинг отдаём Ruff.
   pyright = {
     settings = {
       pyright = { disableOrganizeImports = true },
-      python = { analysis = { ignore = { '*' } } },
     },
   },
   -- ruff: линтинг, форматирование, импорты. hover отключён в LspAttach выше.
@@ -138,51 +147,13 @@ local servers = {
   },
 }
 
+vim.lsp.config('*', { capabilities = capabilities })
+for server_name, config in pairs(servers) do
+  vim.lsp.config(server_name, config)
+end
+
 local ensure_installed = vim.tbl_keys(servers)
 vim.list_extend(ensure_installed, { 'stylua', 'clang-format', 'prettier', 'delve', 'buf' })
 require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
-require('mason-lspconfig').setup {
-  ensure_installed = {},
-  automatic_installation = false,
-  handlers = {
-    function(server_name)
-      local server = servers[server_name] or {}
-      server.capabilities = vim.tbl_deep_extend('force', {}, capabilities, server.capabilities or {})
-      require('lspconfig')[server_name].setup(server)
-    end,
-  },
-}
-
--- Hyprlang LSP config
-vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWinEnter' }, {
-  pattern = { '*.hl', 'hypr*.conf' },
-  callback = function(event)
-    vim.lsp.start {
-      name = 'hyprlang',
-      cmd = { 'hyprls' },
-      root_dir = vim.fn.getcwd(),
-      settings = {
-        hyprls = {
-          preferIgnoreFile = true, -- set to false to prefer `hyprls.ignore`
-          ignore = { 'hyprlock.conf', 'hypridle.conf' },
-        },
-      },
-    }
-  end,
-})
-
-vim.lsp.config.hyprlang = {
-  cmd = { 'hyprls' },
-  filetypes = { 'hyprlang' },
-  root_dir = function()
-    return vim.fn.expand '~/.config/hypr'
-  end,
-  settings = {
-    hyprls = {
-      preferIgnoreFile = false,
-      ignore = { 'hyprlock.conf', 'hypridle.conf' },
-    },
-  },
-}
-vim.lsp.enable 'hyprlang'
+require('mason-lspconfig').setup {}

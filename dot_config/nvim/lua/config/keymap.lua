@@ -6,6 +6,8 @@
 
 vim.keymap.set('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
+vim.keymap.set('n', '<leader>R', '<cmd>checktime<CR>', { desc = 'Check for external file changes' })
+
 -- Diagnostic keymaps
 vim.keymap.set('n', '<leader>wq', vim.diagnostic.setloclist, { desc = 'Open diagnostic [Q]uickfix list' })
 

@@ -145,6 +145,11 @@ vim.pack.add {
   { src = 'https://github.com/tpope/vim-fugitive' },
 }
 
+-- CodeDiff
+vim.pack.add {
+  { src = 'https://github.com/esmuellert/codediff.nvim' },
+}
+
 -- DAP (Debug Adapter Protocol) — отладка Go через delve
 vim.pack.add {
   { src = 'https://github.com/mfussenegger/nvim-dap' },
