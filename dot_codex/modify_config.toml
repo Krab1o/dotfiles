@@ -1,0 +1,15 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- $config := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $config = fromToml .chezmoi.stdin -}}
+{{- end -}}
+{{- $config = $config | setValueAtPath "model" "gpt-6.2-sol"
+    | setValueAtPath "model_reasoning_effort" "low"
+    | setValueAtPath "tui.theme" "dracula"
+    | setValueAtPath "tui.sidebar_width_percent" 34 -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $notify := `if command -v jq >/dev/null && command -v notify-send >/dev/null && printf '%s' "$1" | jq -e '(.type == "agent-turn-complete") and ((."last-assistant-message" // "") | test("\\S"))' >/dev/null 2>&1; then exec notify-send 'Codex' 'Ответ готов'; fi` -}}
+{{-   $config = $config | setValueAtPath "notify" (list "/bin/sh" "-c" $notify "codex-notify")
+      | setValueAtPath "tui.notifications" false -}}
+{{- end -}}
+{{- toToml $config -}}
