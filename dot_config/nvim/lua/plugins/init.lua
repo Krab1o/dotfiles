@@ -12,12 +12,16 @@ vim.pack.add {
   { src = 'https://github.com/j-hui/fidget.nvim' },
 }
 
--- Treesitter: только как менеджер парсеров для nvim-treesitter-context.
--- vim.treesitter.start() нигде не вызывается — подсветка остаётся прежней
--- (regex-syntax + LSP semantic tokens от gopls и др.), треситтер её не подменяет.
+-- Парсеры Treesitter для контекста кода и отображения Markdown.
 vim.pack.add {
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter' },
   { src = 'https://github.com/nvim-treesitter/nvim-treesitter-context' },
+  { src = 'https://github.com/MeanderingProgrammer/render-markdown.nvim' },
+}
+
+-- Предпросмотр Markdown и Mermaid в браузере.
+vim.pack.add {
+  { src = 'https://github.com/brianhuster/live-preview.nvim' },
 }
 
 -- Neotree

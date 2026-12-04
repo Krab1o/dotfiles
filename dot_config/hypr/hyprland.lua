@@ -1,7 +1,7 @@
 -- Create your files separately and then link them to this file like this:
 -- require("myFile")
 
-require("config/pc/monitor")
+require("config.monitor")
 
 require("programs")
 require("autostart")
