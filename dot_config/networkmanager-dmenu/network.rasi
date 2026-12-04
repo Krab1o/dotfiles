@@ -1,0 +1,29 @@
+@import "main.rasi"
+
+configuration {
+    show-icons: false;
+}
+
+window {
+    width: 85%;
+}
+
+inputbar {
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    padding: 5px 0px;
+}
+
+listview {
+    lines: 12;
+    fixed-height: false;
+    scrollbar: true;
+    spacing: 2px;
+}
+
+element {
+    children: [ "element-text" ];
+    padding: 5px 8px;
+}

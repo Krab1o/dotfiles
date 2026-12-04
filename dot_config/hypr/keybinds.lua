@@ -26,6 +26,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.exec_cmd(programs.terminal))
 -- hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(programs.menuApps))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("networkmanager_dmenu"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(programs.menuFileManager))
 hl.bind(mainMod .. " + U", hl.dsp.exec_cmd(programs.menuRunApps))
 -- hl.bind(mainMod .. " + P", hl.dsp.window.pseudo()) -- dwindle
