@@ -103,7 +103,15 @@ local servers = {
   eslint = {},
   ts_ls = {},
   gitlab_ci_ls = {},
-  gopls = {},
+  gopls = {
+    capabilities = {
+      workspace = {
+        didChangeWatchedFiles = {
+          dynamicRegistration = true,
+        },
+      },
+    },
+  },
   html = {},
   hyprls = {
     cmd = { vim.fn.stdpath 'data' .. '/mason/bin/hyprls', '--stdio' },
